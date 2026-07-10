@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Complete your order at Wingify Shop." />
+    <title>Checkout - Wingify Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">🛍️ Wingify<span>Shop</span></a>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="checkout.html" class="active">Checkout</a></li>
+            <li><a href="account.html">Account</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+            <span class="cart-icon">🛒</span>
+            <span id="cart-count" class="cart-badge">0</span>
+          </a>
+          <div class="account-wrapper">
+            <button id="account-toggle" class="account-toggle" type="button">
+              <span>👤</span>
+              <span id="account-label">Account</span>
+            </button>
+            <div id="account-menu" class="account-menu">
+              <a href="account.html">My Account</a>
+              <button id="logout-btn" type="button" style="display:none">Logout</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <h1 class="page-title">Checkout</h1>
+        <p class="page-subtitle">Complete your order with shipping and payment details</p>
+
+        <div id="checkout-content"></div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-bottom" style="border:none;padding:0">
+          <span>&copy; 2026 Wingify Shop. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/account.js"></script>
+    <script>
+      function renderCheckout() {
+        const cart = getCart();
+        const container = document.getElementById("checkout-content");
+        const account = getAccount();
+
+        if (cart.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-state-icon">📦</div>
+              <h3>No items to checkout</h3>
+              <p>Add products to your cart before checking out.</p>
+              <a href="products.html" class="btn btn-accent">Browse Products</a>
+            </div>
+          `;
+          return;
+        }
+
+        const subtotal = getCartTotal();
+        const shipping = subtotal >= 50 ? 0 : 5.99;
+        const total = subtotal + shipping;
+
+        container.innerHTML = `
+          <form id="checkout-form" class="checkout-layout">
+            <div>
+              <div class="checkout-section">
+                <h3>📍 Shipping Address</h3>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required
+                      value="${account ? account.firstName + " " + account.lastName : ""}" />
+                  </div>
+                  <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+1 234 567 8900"
+                      value="${account ? account.phone : ""}" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="email">Email Address</label>
+                  <input type="email" id="email" name="email" required placeholder="you@example.com"
+                    value="${account ? account.email : ""}" />
+                </div>
+                <div class="form-group">
+                  <label for="address">Street Address</label>
+                  <input type="text" id="address" name="address" required placeholder="123 Main Street" />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city" required placeholder="New York" />
+                  </div>
+                  <div class="form-group">
+                    <label for="state">State / Province</label>
+                    <input type="text" id="state" name="state" required placeholder="NY" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="zip">ZIP / Postal Code</label>
+                    <input type="text" id="zip" name="zip" required placeholder="10001" />
+                  </div>
+                  <div class="form-group">
+                    <label for="country">Country</label>
+                    <select id="country" name="country" required>
+                      <option value="">Select country</option>
+                      <option value="US">United States</option>
+                      <option value="IN">India</option>
+                      <option value="UK">United Kingdom</option>
+                      <option value="CA">Canada</option>
+                      <option value="AU">Australia</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="checkout-section">
+                <h3>💳 Payment Method</h3>
+                <div class="payment-options">
+                  <div class="payment-option">
+                    <input type="radio" id="pay-credit" name="payment" value="credit" required checked />
+                    <label for="pay-credit">
+                      <span class="payment-icon">💳</span>
+                      Credit Card
+                    </label>
+                  </div>
+                  <div class="payment-option">
+                    <input type="radio" id="pay-debit" name="payment" value="debit" />
+                    <label for="pay-debit">
+                      <span class="payment-icon">🏦</span>
+                      Debit Card
+                    </label>
+                  </div>
+                  <div class="payment-option">
+                    <input type="radio" id="pay-upi" name="payment" value="upi" />
+                    <label for="pay-upi">
+                      <span class="payment-icon">📱</span>
+                      UPI
+                    </label>
+                  </div>
+                  <div class="payment-option">
+                    <input type="radio" id="pay-netbanking" name="payment" value="netbanking" />
+                    <label for="pay-netbanking">
+                      <span class="payment-icon">🏛️</span>
+                      Net Banking
+                    </label>
+                  </div>
+                  <div class="payment-option">
+                    <input type="radio" id="pay-wallet" name="payment" value="wallet" />
+                    <label for="pay-wallet">
+                      <span class="payment-icon">👛</span>
+                      Wallet
+                    </label>
+                  </div>
+                  <div class="payment-option">
+                    <input type="radio" id="pay-cod" name="payment" value="cod" />
+                    <label for="pay-cod">
+                      <span class="payment-icon">💵</span>
+                      Cash on Delivery
+                    </label>
+                  </div>
+                  <div class="payment-option">
+                    <input type="radio" id="pay-paypal" name="payment" value="paypal" />
+                    <label for="pay-paypal">
+                      <span class="payment-icon">🅿️</span>
+                      PayPal
+                    </label>
+                  </div>
+                  <div class="payment-option">
+                    <input type="radio" id="pay-emi" name="payment" value="emi" />
+                    <label for="pay-emi">
+                      <span class="payment-icon">📊</span>
+                      EMI
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="cart-summary">
+                <h3>Order Summary</h3>
+                ${cart
+                  .map(
+                    (item) => `
+                  <div class="summary-row">
+                    <span>${item.name} × ${item.quantity}</span>
+                    <span>${formatPrice(item.price * item.quantity)}</span>
+                  </div>
+                `
+                  )
+                  .join("")}
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <span>${formatPrice(subtotal)}</span>
+                </div>
+                <div class="summary-row">
+                  <span>Shipping</span>
+                  <span>${shipping === 0 ? "FREE" : formatPrice(shipping)}</span>
+                </div>
+                <div class="summary-row total">
+                  <span>Total</span>
+                  <span>${formatPrice(total)}</span>
+                </div>
+                <button type="submit" class="btn btn-accent" style="width:100%;margin-top:1rem">
+                  Place Order & Pay ${formatPrice(total)}
+                </button>
+              </div>
+            </div>
+          </form>
+        `;
+
+        document.getElementById("checkout-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const form = e.target;
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+
+          const paymentMethod = form.querySelector('input[name="payment"]:checked').value;
+          const orderId = "WS-" + Date.now().toString(36).toUpperCase();
+
+          clearCart();
+
+          container.innerHTML = `
+            <div class="order-success">
+              <div class="order-success-icon">✅</div>
+              <h2>Order Placed Successfully!</h2>
+              <p>Thank you for shopping with Wingify Shop.</p>
+              <p><strong>Order ID:</strong> ${orderId}</p>
+              <p><strong>Payment:</strong> ${paymentMethod.replace(/^\w/, (c) => c.toUpperCase())}</p>
+              <p><strong>Total Paid:</strong> ${formatPrice(total)}</p>
+              <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+                <a href="products.html" class="btn btn-accent">Continue Shopping</a>
+                <a href="index.html" class="btn btn-outline">Back to Home</a>
+              </div>
+            </div>
+          `;
+
+          updateCartBadge();
+          showToast("Order placed successfully!");
+        });
+      }
+
+      renderCheckout();
+      updateCartBadge();
+      updateAccountUI();
+      initAccountDropdown();
+    </script>
+  </body>
+</html>

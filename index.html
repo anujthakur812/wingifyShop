@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Wingify Shop - Your one-stop destination for electronics, fashion, home, sports, beauty and books." />
+    <title>Wingify Shop - Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">🛍️ Wingify<span>Shop</span></a>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+            <li><a href="account.html">Account</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+            <span class="cart-icon">🛒</span>
+            <span id="cart-count" class="cart-badge">0</span>
+          </a>
+          <div class="account-wrapper">
+            <button id="account-toggle" class="account-toggle" type="button">
+              <span>👤</span>
+              <span id="account-label">Account</span>
+            </button>
+            <div id="account-menu" class="account-menu">
+              <a href="account.html">My Account</a>
+              <button id="logout-btn" type="button" style="display:none">Logout</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Welcome to Wingify Shop</h1>
+        <p>Discover premium products across electronics, fashion, home & living, sports, beauty, and books — all in one place.</p>
+        <a href="products.html" class="btn btn-primary">Shop Now</a>
+      </section>
+
+      <section class="section container">
+        <h2 class="section-title">Shop by Category</h2>
+        <p class="section-desc">Browse our curated collections and find exactly what you need</p>
+        <div class="categories-grid" id="categories-grid"></div>
+      </section>
+
+      <section class="section about-section">
+        <div class="container about-content">
+          <h2 class="section-title">About Wingify Shop</h2>
+          <p>
+            Wingify Shop is your trusted online marketplace offering quality products at competitive prices.
+            We handpick every item to ensure you get the best value, fast shipping, and excellent customer service.
+          </p>
+          <p>
+            From the latest gadgets to timeless fashion, cozy home essentials to fitness gear — we have something for everyone.
+            Join thousands of happy customers who shop with us every day.
+          </p>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">🚚</div>
+              <h3>Free Shipping</h3>
+              <p>On orders over $50 nationwide</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🔒</div>
+              <h3>Secure Payment</h3>
+              <p>100% secure checkout process</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">↩️</div>
+              <h3>Easy Returns</h3>
+              <p>30-day hassle-free returns</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">💬</div>
+              <h3>24/7 Support</h3>
+              <p>We're here to help anytime</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <div class="promo-banner">
+          <div>
+            <span class="promo-tag">LIMITED TIME</span>
+            <h3>Summer Sale — Up to 40% Off!</h3>
+            <p>Don't miss out on incredible deals across all categories.</p>
+          </div>
+          <a href="products.html" class="btn btn-accent">View Deals</a>
+        </div>
+
+        <div class="ads-grid">
+          <div class="ad-card">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=300&fit=crop" alt="New Arrivals" />
+            <div class="ad-card-body">
+              <h4>New Arrivals</h4>
+              <p>Check out the latest products added this week</p>
+            </div>
+          </div>
+          <div class="ad-card">
+            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&h=300&fit=crop" alt="Gift Ideas" />
+            <div class="ad-card-body">
+              <h4>Perfect Gift Ideas</h4>
+              <p>Find the ideal gift for every occasion</p>
+            </div>
+          </div>
+          <div class="ad-card">
+            <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=600&h=300&fit=crop" alt="Best Sellers" />
+            <div class="ad-card-body">
+              <h4>Best Sellers</h4>
+              <p>Shop our most popular items loved by customers</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="promo-banner dark">
+          <div>
+            <span class="promo-tag">NEW MEMBERS</span>
+            <h3>Sign Up & Get 10% Off Your First Order</h3>
+            <p>Create an account today and unlock exclusive member benefits.</p>
+          </div>
+          <a href="account.html" class="btn btn-primary">Create Account</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h4>Wingify Shop</h4>
+            <p style="font-size:0.9rem;color:#94a3b8;margin:0">Your trusted online shopping destination for quality products at great prices.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Products</a></li>
+              <li><a href="cart.html">Cart</a></li>
+              <li><a href="checkout.html">Checkout</a></li>
+              <li><a href="account.html">Account</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Categories</h4>
+            <ul>
+              <li><a href="products.html?category=electronics">Electronics</a></li>
+              <li><a href="products.html?category=fashion">Fashion</a></li>
+              <li><a href="products.html?category=home">Home & Living</a></li>
+              <li><a href="products.html?category=sports">Sports</a></li>
+              <li><a href="products.html?category=beauty">Beauty</a></li>
+              <li><a href="products.html?category=books">Books</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Customer Service</h4>
+            <ul>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Shipping Info</a></li>
+              <li><a href="#">Returns Policy</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Wingify Shop. All rights reserved.</span>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="LinkedIn">💼</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/account.js"></script>
+    <script>
+      document.getElementById("categories-grid").innerHTML = CATEGORIES.map(
+        (cat) => `
+          <a href="products.html?category=${cat.id}" class="category-card">
+            <div class="category-icon">${cat.icon}</div>
+            <div class="category-name">${cat.name}</div>
+          </a>
+        `
+      ).join("");
+
+      updateCartBadge();
+      updateAccountUI();
+      initAccountDropdown();
+    </script>
+  </body>
+</html>

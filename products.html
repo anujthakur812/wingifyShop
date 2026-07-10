@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Browse all products at Wingify Shop — electronics, fashion, home, sports, beauty and books." />
+    <title>Products - Wingify Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">🛍️ Wingify<span>Shop</span></a>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html" class="active">Products</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+            <li><a href="account.html">Account</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+            <span class="cart-icon">🛒</span>
+            <span id="cart-count" class="cart-badge">0</span>
+          </a>
+          <div class="account-wrapper">
+            <button id="account-toggle" class="account-toggle" type="button">
+              <span>👤</span>
+              <span id="account-label">Account</span>
+            </button>
+            <div id="account-menu" class="account-menu">
+              <a href="account.html">My Account</a>
+              <button id="logout-btn" type="button" style="display:none">Logout</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <h1 class="page-title">Our Products</h1>
+        <p class="page-subtitle">Explore our full collection across all categories</p>
+
+        <div class="filter-bar" id="filter-bar">
+          <button class="filter-btn active" data-category="all">All Products</button>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h4>Wingify Shop</h4>
+            <p style="font-size:0.9rem;color:#94a3b8;margin:0">Your trusted online shopping destination.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Products</a></li>
+              <li><a href="cart.html">Cart</a></li>
+              <li><a href="checkout.html">Checkout</a></li>
+              <li><a href="account.html">Account</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Categories</h4>
+            <ul>
+              <li><a href="products.html?category=electronics">Electronics</a></li>
+              <li><a href="products.html?category=fashion">Fashion</a></li>
+              <li><a href="products.html?category=home">Home & Living</a></li>
+              <li><a href="products.html?category=sports">Sports</a></li>
+              <li><a href="products.html?category=beauty">Beauty</a></li>
+              <li><a href="products.html?category=books">Books</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Customer Service</h4>
+            <ul>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Shipping Info</a></li>
+              <li><a href="#">Returns Policy</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Wingify Shop. All rights reserved.</span>
+          <div class="footer-social">
+            <a href="#">📘</a>
+            <a href="#">🐦</a>
+            <a href="#">📷</a>
+            <a href="#">💼</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/account.js"></script>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      let activeCategory = params.get("category") || "all";
+
+      const filterBar = document.getElementById("filter-bar");
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.className = "filter-btn";
+        btn.dataset.category = cat.id;
+        btn.textContent = cat.name;
+        filterBar.appendChild(btn);
+      });
+
+      function getCategoryName(id) {
+        return CATEGORIES.find((c) => c.id === id)?.name || id;
+      }
+
+      function renderProducts(category) {
+        const filtered =
+          category === "all"
+            ? PRODUCTS
+            : PRODUCTS.filter((p) => p.category === category);
+
+        document.getElementById("products-grid").innerHTML = filtered
+          .map(
+            (p) => `
+            <article class="product-card">
+              <img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy" />
+              <div class="product-body">
+                <span class="product-category">${getCategoryName(p.category)}</span>
+                <h3 class="product-name">${p.name}</h3>
+                <p class="product-desc">${p.description}</p>
+                <div class="product-footer">
+                  <span class="product-price">${formatPrice(p.price)}</span>
+                  <button class="btn btn-accent btn-sm" onclick="addToCart(${p.id})">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+          `
+          )
+          .join("");
+      }
+
+      filterBar.addEventListener("click", (e) => {
+        if (!e.target.classList.contains("filter-btn")) return;
+        filterBar.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        e.target.classList.add("active");
+        activeCategory = e.target.dataset.category;
+        renderProducts(activeCategory);
+      });
+
+      if (activeCategory !== "all") {
+        filterBar.querySelectorAll(".filter-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.category === activeCategory);
+        });
+        filterBar.querySelector('[data-category="all"]').classList.remove("active");
+      }
+
+      renderProducts(activeCategory);
+      updateCartBadge();
+      updateAccountUI();
+      initAccountDropdown();
+    </script>
+  </body>
+</html>
